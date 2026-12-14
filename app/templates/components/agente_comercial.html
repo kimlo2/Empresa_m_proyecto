@@ -1,0 +1,119 @@
+<!-- Botón flotante + Drawer Mobile-First del Agente Comercial ("Agendar Cita") -->
+{% if not sesion or sesion.tipo != 'administrador' %}
+<button type="button"
+        class="agente-fab"
+        data-agente-abrir
+        aria-label="Agendar cita con asistente IA">
+    <span class="agente-fab__icon" aria-hidden="true">🤖</span>
+    <span class="agente-fab__text">Agendar Cita</span>
+</button>
+{% endif %}
+
+<aside id="agente-comercial-drawer"
+       class="agente-drawer"
+       role="dialog"
+       aria-modal="true"
+       aria-labelledby="agente-drawer-titulo"
+       hidden>
+    <div class="agente-drawer__backdrop" data-agente-cerrar></div>
+    <div class="agente-drawer__panel">
+        <header class="agente-drawer__header">
+            <div>
+                <h2 id="agente-drawer-titulo">Agendar Cita · Asistente IA</h2>
+                <p class="agente-drawer__subtitulo">Cotiza en COP, consulta disponibilidad ML y reserva al instante</p>
+            </div>
+            <button type="button" class="agente-drawer__close" data-agente-cerrar aria-label="Cerrar asistente">&times;</button>
+        </header>
+
+        <div id="agente-contexto-badge" class="agente-contexto-badge" hidden>
+            <span>Equipo seleccionado: <strong id="agente-contexto-nombre"></strong></span>
+            <button type="button" id="agente-contexto-limpiar" aria-label="Cambiar equipo">Cambiar</button>
+        </div>
+
+        <div id="agente-chat-mensajes" class="agente-chat-mensajes" aria-live="polite">
+            <div class="agente-msg agente-msg--bot">
+                <div class="agente-msg__burbuja">
+                    ¡Hola! Soy el <strong>Agente Comercial IA</strong> de Maquiservicio Pérez.
+                    Pregúntame por disponibilidad, fichas técnicas, tarifas por <strong>balde o martillo</strong>, o dime qué máquina y fecha necesitas para <strong>agendar tu cita</strong>.
+                </div>
+            </div>
+        </div>
+
+        <div id="agente-sugerencias" class="agente-sugerencias">
+            <button type="button" class="agente-chip" data-agente-prompt="Ver excavadoras disponibles">Ver excavadoras</button>
+            <button type="button" class="agente-chip" data-agente-prompt="Excavadora para zanja urbana">Zanja urbana</button>
+            <button type="button" class="agente-chip" data-agente-prompt="Cotizar Komatsu PC60 16 horas con martillo">Cotizar PC60 martillo</button>
+            <button type="button" class="agente-chip" data-agente-prompt="Agendar cita para mañana">Agendar cita</button>
+        </div>
+
+        <div id="agente-cita-panel" class="agente-cita-panel" hidden>
+            <div class="agente-cita-panel__head">
+                <strong>Confirmar Cita de Alquiler</strong>
+                <button type="button" id="agente-cita-cerrar" aria-label="Ocultar formulario">&times;</button>
+            </div>
+            <form id="agente-cita-form" class="agente-cita-form">
+                <div class="agente-form-grid">
+                    <label>
+                        Máquina
+                        <select id="cita-maquina" name="id_maquinaria" required></select>
+                    </label>
+                    <label>
+                        Servicio / Aditamento
+                        <select id="cita-aditamento" name="aditamento">
+                            <option value="balde">Balde</option>
+                            <option value="martillo">Martillo hidráulico</option>
+                            <option value="estandar">Estándar</option>
+                        </select>
+                    </label>
+                    <label>
+                        Fecha inicio
+                        <input type="date" id="cita-fecha-inicio" name="fecha_inicio" required>
+                    </label>
+                    <label>
+                        Fecha fin
+                        <input type="date" id="cita-fecha-fin" name="fecha_fin">
+                    </label>
+                    <label>
+                        Horas estimadas
+                        <input type="number" id="cita-horas" name="horas_estimadas" min="1" max="720" value="8" required>
+                    </label>
+                    <label class="agente-check">
+                        <input type="checkbox" id="cita-transporte" name="incluye_transporte" checked>
+                        Incluir transporte cama baja
+                    </label>
+                    <label>
+                        Tu nombre o empresa
+                        <input type="text" id="cita-nombre" name="nombre_cliente" placeholder="Ej. Constructora Andina" required>
+                    </label>
+                    <label>
+                        Correo electrónico
+                        <input type="email" id="cita-email" name="email_cliente" placeholder="correo@empresa.com" required>
+                    </label>
+                    <label>
+                        Teléfono / WhatsApp
+                        <input type="tel" id="cita-telefono" name="telefono_cliente" placeholder="3001234567" required>
+                    </label>
+                    <label>
+                        Ubicación de la obra
+                        <input type="text" id="cita-ubicacion" name="ubicacion_obra" value="Bogotá" required>
+                    </label>
+                </div>
+                <div class="agente-cita-acciones">
+                    <button type="button" id="agente-toggle-form" class="agente-btn-sec" onclick="document.getElementById('agente-cita-panel').hidden = true;">Seguir chateando</button>
+                    <button type="submit" class="agente-btn-pri">Confirmar Cita</button>
+                </div>
+                <p id="cita-estado-msg" class="agente-cita-estado" role="status"></p>
+            </form>
+        </div>
+
+        <form id="agente-chat-form" class="agente-chat-input-bar">
+            <input type="text"
+                   id="agente-chat-input"
+                   placeholder="Ej: Cotizar PC60 16 horas con martillo para mañana..."
+                   autocomplete="off"
+                   required>
+            <button type="submit" class="agente-send-btn" id="agente-send-btn">Enviar</button>
+            <button type="button" class="agente-btn-cita-directa" id="agente-abrir-form-cita" title="Abrir formulario de cita">📅</button>
+        </form>
+    </div>
+</aside>

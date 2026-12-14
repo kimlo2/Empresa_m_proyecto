@@ -63,6 +63,13 @@
         <!-- BOTONES GALERIA -->
         {% if not es_admin %}
         <div class="detalle-botones-galeria">
+            <button type="button"
+                    class="btn btn-agendar-ia"
+                    data-agente-abrir
+                    data-maquina-id="{{ maquina.id_maquinaria }}"
+                    data-maquina-nombre="{{ maquina.marca }} {{ maquina.modelo or '' }}">
+                🤖 Agendar cita con IA
+            </button>
             <button class="btn btn-cotizar" onclick="cotizar()">
                 💬 Cotizar
             </button>

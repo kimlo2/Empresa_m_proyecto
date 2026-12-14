@@ -176,4 +176,48 @@ CREATE TABLE IF NOT EXISTS bitacora_horometros (
 CREATE INDEX IF NOT EXISTS idx_bitacora_maquina_fecha
     ON bitacora_horometros(id_maquinaria, fecha);
 
+CREATE TABLE IF NOT EXISTS citas_comerciales (
+    id_cita               INTEGER PRIMARY KEY AUTOINCREMENT,
+    folio                 TEXT NOT NULL UNIQUE,
+    id_maquinaria         INTEGER NOT NULL REFERENCES maquinarias(id_maquinaria) ON DELETE RESTRICT,
+    nombre_cliente        TEXT NOT NULL,
+    email_cliente         TEXT NOT NULL,
+    telefono_cliente      TEXT NOT NULL,
+    ubicacion_obra        TEXT NOT NULL DEFAULT 'Bogotá',
+    fecha_inicio          TEXT NOT NULL,
+    fecha_fin             TEXT NOT NULL,
+    horas_estimadas       REAL NOT NULL CHECK (horas_estimadas > 0),
+    aditamento            TEXT NOT NULL DEFAULT 'balde'
+                              CHECK (aditamento IN ('balde', 'martillo', 'estandar')),
+    incluye_transporte    INTEGER NOT NULL DEFAULT 1 CHECK (incluye_transporte IN (0, 1)),
+    subtotal_cop          REAL NOT NULL CHECK (subtotal_cop >= 0),
+    iva_cop               REAL NOT NULL CHECK (iva_cop >= 0),
+    total_cop             REAL NOT NULL CHECK (total_cop >= 0),
+    estado                TEXT NOT NULL DEFAULT 'pendiente'
+                              CHECK (estado IN ('pendiente', 'confirmada', 'cancelada')),
+    notas                 TEXT NOT NULL DEFAULT '',
+    id_cotizacion         INTEGER REFERENCES cotizaciones(id_cotizacion) ON DELETE SET NULL,
+    creada_en             TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+CREATE INDEX IF NOT EXISTS idx_citas_maquina_fechas
+    ON citas_comerciales(id_maquinaria, fecha_inicio, fecha_fin);
+
+CREATE TABLE IF NOT EXISTS telemetria_agente (
+    id_evento        INTEGER PRIMARY KEY AUTOINCREMENT,
+    canal            TEXT NOT NULL DEFAULT 'comercial'
+                         CHECK (canal IN ('comercial', 'operario')),
+    sesion_chat      TEXT NOT NULL,
+    mensaje_usuario  TEXT NOT NULL,
+    tools_invocadas  TEXT NOT NULL DEFAULT '[]',
+    modo_motor       TEXT NOT NULL DEFAULT 'determinista_nlp',
+    latencia_ms      REAL NOT NULL DEFAULT 0 CHECK (latencia_ms >= 0),
+    exito            INTEGER NOT NULL DEFAULT 1 CHECK (exito IN (0, 1)),
+    creado_en        TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+CREATE INDEX IF NOT EXISTS idx_telemetria_canal_fecha
+    ON telemetria_agente(canal, creado_en);
+
+
 

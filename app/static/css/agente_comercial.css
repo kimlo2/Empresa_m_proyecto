@@ -1,0 +1,353 @@
+/* =========================================================
+   Agente Comercial IA ("Agendar Cita") - Mobile-First
+   ========================================================= */
+
+.agente-fab {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    z-index: 960;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 13px 18px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #ff7020 0%, #f5383a 100%);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.95rem;
+    box-shadow: 0 10px 26px rgba(245, 56, 58, 0.35);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.agente-fab:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px rgba(245, 56, 58, 0.45);
+}
+
+.topbar__link--agente {
+    background: #ff7020;
+    color: #ffffff !important;
+    border-radius: 8px;
+}
+
+.topbar__link--agente:hover {
+    background: #e55a10 !important;
+    color: #ffffff !important;
+}
+
+.btn-agendar-ia {
+    background: linear-gradient(135deg, #ff7020 0%, #f5383a 100%);
+    color: #ffffff;
+    font-weight: 700;
+    padding: 12px 18px;
+    border-radius: 10px;
+}
+
+.agente-drawer[hidden] {
+    display: none !important;
+}
+
+.agente-drawer {
+    position: fixed;
+    inset: 0;
+    z-index: 1200;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.agente-drawer__backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(20, 20, 20, 0.52);
+    backdrop-filter: blur(2px);
+}
+
+.agente-drawer__panel {
+    position: relative;
+    z-index: 1;
+    width: min(460px, 100vw);
+    height: 100%;
+    background: #ffffff;
+    display: flex;
+    flex-direction: column;
+    box-shadow: -8px 0 32px rgba(0, 0, 0, 0.22);
+}
+
+.agente-drawer__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 16px;
+    background: #141414;
+    color: #ffffff;
+}
+
+.agente-drawer__header h2 {
+    margin: 0;
+    font-size: 1.05rem;
+}
+
+.agente-drawer__subtitulo {
+    margin: 2px 0 0;
+    font-size: 0.78rem;
+    color: #d4d4d8;
+}
+
+.agente-drawer__close {
+    color: #ffffff;
+    font-size: 1.65rem;
+    line-height: 1;
+    padding: 4px 8px;
+}
+
+.agente-contexto-badge {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 14px;
+    background: #fff3eb;
+    border-bottom: 1px solid #ffd4b8;
+    font-size: 0.84rem;
+    color: #7c2d12;
+}
+
+.agente-contexto-badge button {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #ff7020;
+    text-decoration: underline;
+}
+
+.agente-chat-mensajes {
+    flex: 1;
+    overflow-y: auto;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background: #f8f9fa;
+}
+
+.agente-msg {
+    display: flex;
+    flex-direction: column;
+    max-width: 92%;
+}
+
+.agente-msg--user {
+    align-self: flex-end;
+}
+
+.agente-msg--bot {
+    align-self: flex-start;
+}
+
+.agente-msg__burbuja {
+    padding: 10px 13px;
+    border-radius: 14px;
+    font-size: 0.9rem;
+    line-height: 1.42;
+    white-space: pre-line;
+}
+
+.agente-msg--user .agente-msg__burbuja {
+    background: #ff7020;
+    color: #ffffff;
+    border-bottom-right-radius: 4px;
+}
+
+.agente-msg--bot .agente-msg__burbuja {
+    background: #ffffff;
+    color: #18181b;
+    border: 1px solid #e4e4e7;
+    border-bottom-left-radius: 4px;
+}
+
+.agente-tarjeta {
+    margin-top: 8px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #ffffff;
+    border: 1px solid #e4e4e7;
+    font-size: 0.82rem;
+    display: grid;
+    gap: 6px;
+}
+
+.agente-tarjeta__titulo {
+    font-weight: 700;
+    color: #141414;
+}
+
+.agente-tarjeta__fila {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    border-top: 1px dashed #e4e4e7;
+    padding-top: 4px;
+}
+
+.agente-tarjeta__btn {
+    margin-top: 4px;
+    padding: 7px 10px;
+    border-radius: 8px;
+    background: #141414;
+    color: #ffffff;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-align: center;
+}
+
+.agente-sugerencias {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding: 8px 12px;
+    background: #ffffff;
+    border-top: 1px solid #e4e4e7;
+}
+
+.agente-chip {
+    flex: 0 0 auto;
+    padding: 6px 11px;
+    border-radius: 999px;
+    background: #f4f4f5;
+    border: 1px solid #d4d4d8;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #27272a;
+}
+
+.agente-chip:hover {
+    border-color: #ff7020;
+    color: #ff7020;
+}
+
+.agente-cita-panel {
+    max-height: 54vh;
+    overflow-y: auto;
+    background: #fffaf7;
+    border-top: 2px solid #ff7020;
+    padding: 12px 14px;
+}
+
+.agente-cita-panel__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    font-size: 0.92rem;
+}
+
+.agente-form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.agente-form-grid label {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: #3f3f46;
+}
+
+.agente-form-grid input:not([type="checkbox"]),
+.agente-form-grid select {
+    padding: 8px 9px;
+    border: 1px solid #d4d4d8;
+    border-radius: 8px;
+    font-size: 0.84rem;
+    background: #ffffff;
+}
+
+.agente-check {
+    flex-direction: row !important;
+    align-items: center;
+    gap: 6px !important;
+    grid-column: 1 / -1;
+}
+
+.agente-cita-acciones {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.agente-btn-pri {
+    flex: 1;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: #ff7020;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.88rem;
+}
+
+.agente-btn-sec {
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: #e4e4e7;
+    color: #18181b;
+    font-weight: 600;
+    font-size: 0.85rem;
+}
+
+.agente-cita-estado {
+    margin: 6px 0 0;
+    font-size: 0.82rem;
+    font-weight: 600;
+}
+
+.agente-chat-input-bar {
+    display: flex;
+    gap: 6px;
+    padding: 10px 12px;
+    background: #ffffff;
+    border-top: 1px solid #e4e4e7;
+}
+
+.agente-chat-input-bar input {
+    flex: 1;
+    min-width: 0;
+    padding: 10px 12px;
+    border: 1px solid #d4d4d8;
+    border-radius: 10px;
+    font-size: 0.9rem;
+}
+
+.agente-send-btn {
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: #141414;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.86rem;
+}
+
+.agente-btn-cita-directa {
+    padding: 10px 11px;
+    border-radius: 10px;
+    background: #fff3eb;
+    border: 1px solid #ffd4b8;
+    font-size: 1rem;
+}
+
+@media (max-width: 600px) {
+    .agente-drawer__panel {
+        width: 100vw;
+    }
+    .agente-form-grid {
+        grid-template-columns: 1fr;
+    }
+    .agente-fab {
+        right: 12px;
+        bottom: 12px;
+        padding: 11px 15px;
+    }
+}

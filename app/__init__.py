@@ -6,6 +6,7 @@ from starlette.middleware.sessions import SessionMiddleware
 
 from app.controllers import (
     admin_controller,
+    agente_controller,
     auth_controller,
     carrito_controller,
     home_controller,
@@ -46,5 +47,6 @@ def create_app() -> FastAPI:
     app.include_router(admin_controller.router)
     app.include_router(afiliacion_controller.router)
     app.include_router(cotizacion_controller.router)
+    app.include_router(agente_controller.router)
 
     return app

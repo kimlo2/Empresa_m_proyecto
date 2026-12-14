@@ -8,6 +8,9 @@
         {% for item in nav_items %}
         <a class="topbar__link{% if item.active %} is-active{% endif %}" href="{{ item.href }}">{{ item.label }}</a>
         {% endfor %}
+        {% if not sesion or sesion.tipo != 'administrador' %}
+        <button type="button" class="topbar__link topbar__link--agente" data-agente-abrir>Agendar cita</button>
+        {% endif %}
 
         <div class="topbar__auth" data-auth-root>
             {% if sesion %}
